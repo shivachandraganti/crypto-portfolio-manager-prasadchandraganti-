@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Crypto Portfolio Manager{% endblock %}
+
+{% block content %}
+<h1>Portfolio Dashboard</h1>
+
+<div class="row">
+    <div class="card card-bg-info">
+        <div class="card-body">
+            <h5 class="card-title">Total Portfolio Value</h5>
+            <h3 class="card-text">${{ "%.2f"|format(total_value) }}</h3>
+        </div>
+    </div>
+    <div class="card card-bg-success">
+        <div class="card-body">
+            <h5 class="card-title">Total Holdings</h5>
+            <h3 class="card-text">{{ portfolio_data|length }} Coins</h3>
+        </div>
+    </div>
+    <div class="card card-bg-warning">
+        <div class="card-body">
+            <h5 class="card-title">Portfolio Growth</h5>
+            <h3 class="card-text">${{ "%.2f"|format(growth) }}</h3>
+            <small>{{ "%.2f"|format(growth_percentage) }}%</small>
+        </div>
+    </div>
+</div>
+
+<div class="charts-row">
+    <div class="chart">
+        <h4>Current Prices (sample coins)</h4>
+        <img src="{{ url_for('portfolio.value_chart') }}" alt="Current prices chart" style="max-width:100%; height:auto;">
+    </div>
+
+    <div class="chart">
+        <h4>ROI by Coin</h4>
+        <img src="{{ url_for('portfolio.roi_chart') }}" alt="ROI chart" style="max-width:100%; height:auto;">
+    </div>
+</div>
+
+{% if portfolio_data %}
+<div class="card">
+    <div class="card-header">
+        <h5>Your Holdings</h5>
+    </div>
+    <div class="card-body">
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Coin</th>
+                        <th>Quantity</th>
+                        <th>Current Price</th>
+                        <th>Current Value</th>
+                        <th>Purchase Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in portfolio_data %}
+                    <tr>
+                        <td><strong>{{ item.coin_name }}</strong></td>
+                        <td>{{ "%.4f"|format(item.quantity) }}</td>
+                        <td>${{ "%.2f"|format(item.current_price) }}</td>
+                        <td>${{ "%.2f"|format(item.current_value) }}</td>
+                        <td>${{ "%.2f"|format(item.purchase_price) }}</td>
+                        <td>
+                            <a href="{{ url_for('portfolio.edit_coin', id=item.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{{ url_for('portfolio.delete_coin', id=item.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <div>
+        <h5>No cryptocurrencies in your portfolio yet.</h5>
+        <p><a href="{{ url_for('portfolio.add_coin') }}" class="btn btn-primary">Add your first coin</a></p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Bar charts below the holdings table -->
+{% if portfolio_data %}
+<div class="charts-row">
+    <div class="chart">
+        <h4>Current Prices (bar)</h4>
+        <img src="{{ url_for('portfolio.value_bar') }}" alt="Current prices bar" style="max-width:100%; height:auto;">
+    </div>
+
+    <div class="chart">
+        <h4>ROI by Coin (bar)</h4>
+        <img src="{{ url_for('portfolio.roi_bar') }}" alt="ROI bar" style="max-width:100%; height:auto;">
+    </div>
+</div>
+{% endif %}
+{% endblock %}

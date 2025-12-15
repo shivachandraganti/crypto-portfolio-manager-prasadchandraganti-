@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Add Cryptocurrency - Crypto Portfolio Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-center">
+    <div style="max-width: 500px; width: 100%;">
+        <div class="card shadow">
+            <div class="card-body p-5">
+                <h2>Add Cryptocurrency</h2>
+                <form method="POST" action="{{ url_for('portfolio.add_coin') }}">
+                    <div class="form-group">
+                        <label for="coin_name">Cryptocurrency Name</label>
+                        <input type="text" id="coin_name" name="coin_name" placeholder="e.g., bitcoin, ethereum" required>
+                        <span class="form-text">Use CoinGecko ID (bitcoin, ethereum, ripple, etc.)</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" name="quantity" step="0.00000001" placeholder="0.00000000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="purchase_price">Purchase Price (USD)</label>
+                        <input type="number" id="purchase_price" name="purchase_price" step="0.01" placeholder="0.00" value="0">
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block w-100" style="margin-bottom: 10px;">Add to Portfolio</button>
+                    <a href="{{ url_for('portfolio.dashboard') }}" class="btn btn-secondary btn-block w-100">Back to Dashboard</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

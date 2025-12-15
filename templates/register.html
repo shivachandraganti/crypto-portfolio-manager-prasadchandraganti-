@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Crypto Portfolio Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-center">
+    <div style="max-width: 400px; width: 100%;">
+        <div class="card shadow">
+            <div class="card-body p-5">
+                <h2 class="text-center">Create Account</h2>
+                <form method="POST" action="{{ url_for('auth.register') }}">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                        <span class="form-text">Minimum 6 characters</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block w-100" style="margin-bottom: 10px;">Register</button>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-block w-100">Already have an account?</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
